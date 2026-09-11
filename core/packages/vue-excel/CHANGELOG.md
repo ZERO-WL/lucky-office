@@ -1,5 +1,14 @@
 # @lucky-office/excel
 
+## 0.3.3
+
+### Patch Changes
+
+- 修复百分比格式化时未对乘法结果四舍五入导致出现 7.000000000000001% 的问题。
+
+- Updated dependencies []:
+  - @lucky-office/exceljs@0.3.3
+
 ## 0.3.2
 
 ### Patch Changes
