@@ -180,7 +180,7 @@ function formatNumberByNumFmt(value, numFmt){
                 if(precision){
                     return (value * 100).toFixed(precision[1].length) + '%';
                 }else {
-                    return value * 100 + '%';
+                    return Math.round(value * 100) + '%';
                 }
             }else if(/0(\.0+)?/.test(numFmt)){
                 let prefix = '';
