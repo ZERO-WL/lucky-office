@@ -1,5 +1,12 @@
 # lucky-office
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @lucky-office/exceljs@0.3.4
+
 ## 1.0.4
 
 ### Patch Changes
