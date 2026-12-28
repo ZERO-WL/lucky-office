@@ -1,5 +1,12 @@
 # @lucky-office/js-excel
 
+## 0.3.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @lucky-office/exceljs@0.3.4
+
 ## 0.3.3
 
 ### Patch Changes
