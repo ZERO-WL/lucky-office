@@ -129,9 +129,22 @@ export async function readExcelData(buffer, xls){
             const workbook = read(buffer, {type: 'array'});
             buffer = write(workbook, { bookType: 'xlsx', type: 'array' });
         }
-        const wb = new Excel.Workbook();
-        const workbook = await wb.xlsx.load(buffer);
-        
+        let workbook;
+        try {
+            workbook = await new Excel.Workbook().xlsx.load(buffer);
+        } catch (parseError) {
+            // 兜底：部分第三方工具（如金山文档）导出的 xlsx 在 workbook.xml 等部件中使用命名空间前缀写法
+            // （如 <x:workbook>），exceljs 基于 saxes 的解析器只认默认命名空间，导致解析失败
+            // （典型报错：Cannot read properties of undefined (reading 'sheets')）。
+            // 先用 SheetJS 归一化重写为标准 xlsx，再重试解析。
+            console.warn('[excel parse] 首次解析失败，使用 SheetJS 归一化后重试:', parseError && parseError.message);
+            // cellNF/cellStyles：保留数字格式（如百分比、小数位数）与样式信息，
+            // 否则归一化后 numFmt 全部丢失，预览会显示原始数值（如 0.25、92.31500000000001）
+            const normalized = read(buffer, {type: 'array', cellNF: true, cellStyles: true});
+            buffer = write(normalized, { bookType: 'xlsx', type: 'array', cellStyles: true });
+            workbook = await new Excel.Workbook().xlsx.load(buffer);
+        }
+
         // 添加调试日志
         console.log('=== readExcelData 完成 ===');
         console.log('workbook structure:', Object.keys(workbook));
